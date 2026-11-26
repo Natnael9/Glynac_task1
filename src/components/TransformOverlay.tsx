@@ -1,5 +1,6 @@
 import React, { useRef, useState } from 'react';
 import type { Layer, TextLayer, ToolId } from '../types/editor';
+import { RotateCw } from 'lucide-react';
 
 type HandleKind = 'move' | 'rotate' | 'nw' | 'n' | 'ne' | 'e' | 'se' | 's' | 'sw' | 'w';
 
@@ -41,6 +42,7 @@ export const TransformOverlay: React.FC<TransformOverlayProps> = ({
 }) => {
   const overlayRef = useRef<HTMLDivElement | null>(null);
   const [editingTextId, setEditingTextId] = useState<string | null>(null);
+  const [rotatingAngle, setRotatingAngle] = useState<number | null>(null);
   const dragRef = useRef<{
     kind: HandleKind;
     startX: number;
@@ -122,7 +124,9 @@ export const TransformOverlay: React.FC<TransformOverlayProps> = ({
       const cx = orig.x + orig.width / 2;
       const cy = orig.y + orig.height / 2;
       const angle = (Math.atan2(y - cy, x - cx) * 180) / Math.PI + 90;
-      next.rotation = e.shiftKey ? Math.round(angle / 15) * 15 : Math.round(angle);
+      const normalized = e.shiftKey ? Math.round(angle / 15) * 15 : Math.round(angle);
+      next.rotation = normalized;
+      setRotatingAngle(((normalized % 360) + 360) % 360);
     } else {
       // Resize in layer's local coordinate space
       const rad = (-orig.rotation * Math.PI) / 180;
@@ -175,6 +179,7 @@ export const TransformOverlay: React.FC<TransformOverlayProps> = ({
   };
 
   const handlePointerUp = () => {
+    setRotatingAngle(null);
     const drag = dragRef.current;
     if (!drag) return;
     dragRef.current = null;
@@ -235,9 +240,17 @@ export const TransformOverlay: React.FC<TransformOverlayProps> = ({
               <button
                 type="button"
                 className="transform-handle handle-rotate"
+                title="Hold and drag to rotate (Shift snaps 15°)"
                 aria-label="Rotate layer"
                 onPointerDown={(e) => startDrag(e, 'rotate', selectedLayer)}
-              />
+              >
+                <RotateCw size={12} />
+                {rotatingAngle !== null && (
+                  <span className="rotate-angle-badge tabular-nums">
+                    {rotatingAngle}°
+                  </span>
+                )}
+              </button>
               {handles.map((h) => (
                 <button
                   key={h}

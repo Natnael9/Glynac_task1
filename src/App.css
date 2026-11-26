@@ -276,10 +276,10 @@
 
 .transform-rotate-stem {
   position: absolute;
-  top: -20px;
+  top: -28px;
   left: 50%;
   width: 1.5px;
-  height: 20px;
+  height: 28px;
   background: var(--accent);
   transform: translateX(-50%);
 }
@@ -296,10 +296,44 @@
 }
 
 .handle-rotate {
-  top: -22px;
+  top: -32px;
   left: 50%;
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
   cursor: grab;
+  display: grid;
+  place-items: center;
+  color: var(--accent);
+  box-shadow: var(--shadow-sm);
+  z-index: 15;
+}
+
+.handle-rotate:hover,
+.handle-rotate:active {
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
+
+.handle-rotate:active {
+  cursor: grabbing;
+}
+
+.rotate-angle-badge {
+  position: absolute;
+  left: 30px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: var(--bg-panel);
+  color: var(--text-primary);
+  border: 1px solid var(--border-default);
+  border-radius: 4px;
+  padding: 2px 6px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: var(--shadow-sm);
 }
 
 .handle-nw { top: 0%; left: 0%; cursor: nwse-resize; }
@@ -707,6 +741,83 @@
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 6px;
+}
+
+.rotation-dial-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 10px;
+  border-radius: 7px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+}
+
+.rotation-dial {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--bg-panel);
+  border: 1.5px solid var(--border-strong);
+  cursor: grab;
+  touch-action: none;
+}
+
+.rotation-dial:active {
+  cursor: grabbing;
+  border-color: var(--accent);
+}
+
+.rotation-dial-needle {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.rotation-dial-needle::after {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  width: 2px;
+  height: 18px;
+  background: var(--accent);
+  border-radius: 2px;
+  transform: translateX(-50%);
+}
+
+.rotation-dial-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--text-secondary);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.rotation-dial-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.rotation-dial-label {
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.rotation-dial-sub {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 600;
 }
 
 .num-field {
