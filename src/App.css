@@ -94,11 +94,27 @@
   border: 1px solid var(--border-subtle);
 }
 
-.zoom-readout {
+.zoom-readout-input {
   font-size: 12px;
-  min-width: 40px;
+  width: 46px;
   text-align: center;
   color: var(--text-secondary);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  padding: 2px 3px;
+}
+
+.zoom-readout-input:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.zoom-readout-input:focus {
+  background: var(--bg-panel);
+  border-color: var(--accent);
+  color: var(--text-primary);
+  outline: none;
 }
 
 /* Workspace Body */

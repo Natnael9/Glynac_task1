@@ -94,6 +94,7 @@ export function App() {
   const [inspectorTab, setInspectorTab] = useState<InspectorTab>('properties');
   const [selectedLayerId, setSelectedLayerId] = useState<string | null>(null);
   const [zoom, setZoom] = useState<number>(0.75);
+  const [zoomInput, setZoomInput] = useState<string | null>(null);
   const [pan, setPan] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
   const [spacePressed, setSpacePressed] = useState(false);
 
@@ -551,9 +552,36 @@ export function App() {
             >
               <ZoomOut size={14} />
             </button>
-            <span className="zoom-readout tabular-nums">
-              {Math.round(zoom * 100)}%
-            </span>
+            <input
+              type="text"
+              inputMode="numeric"
+              aria-label="Zoom percentage"
+              className="zoom-readout-input tabular-nums"
+              value={zoomInput !== null ? zoomInput : `${Math.round(zoom * 100)}%`}
+              onFocus={(e) => {
+                setZoomInput(String(Math.round(zoom * 100)));
+                requestAnimationFrame(() => e.target.select());
+              }}
+              onChange={(e) => setZoomInput(e.target.value)}
+              onBlur={() => {
+                if (zoomInput !== null) {
+                  const parsed = parseFloat(zoomInput.replace('%', '').trim());
+                  if (!Number.isNaN(parsed)) {
+                    const clamped = Math.min(800, Math.max(10, parsed));
+                    setZoom(Number((clamped / 100).toFixed(3)));
+                  }
+                  setZoomInput(null);
+                }
+              }}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') {
+                  e.currentTarget.blur();
+                } else if (e.key === 'Escape') {
+                  setZoomInput(null);
+                  e.currentTarget.blur();
+                }
+              }}
+            />
             <button
               type="button"
               className="icon-btn-sm"
