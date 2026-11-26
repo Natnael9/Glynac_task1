@@ -463,9 +463,6 @@ export function App() {
       {/* Top Command Bar */}
       <header className="topbar">
         <div className="topbar-left">
-          <div className="brand-mark" aria-hidden="true">
-            <span className="brand-dot" />
-          </div>
           <input
             type="text"
             aria-label="Project name"

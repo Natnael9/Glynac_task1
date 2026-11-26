@@ -28,23 +28,6 @@
   gap: 6px;
 }
 
-.brand-mark {
-  width: 22px;
-  height: 22px;
-  border-radius: 6px;
-  background: var(--accent);
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-}
-
-.brand-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--accent-contrast);
-}
-
 .project-title-input {
   background: transparent;
   border: 1px solid transparent;
