@@ -368,7 +368,9 @@ export function App() {
           setInspectorTab('properties');
           break;
         case '\\':
-          setCompareMode((v) => !v);
+          if (activeDoc.layers.length > 0) {
+            setCompareMode((v) => !v);
+          }
           break;
         case '0':
           fitToScreen();
@@ -407,6 +409,7 @@ export function App() {
     handleAddText,
     handleAddShape,
     fitToScreen,
+    activeDoc.layers.length,
   ]);
 
   const updateLayerLive = (updated: Layer) => {
@@ -428,6 +431,7 @@ export function App() {
 
   const selectedLayer =
     activeDoc.layers.find((l) => l.id === selectedLayerId) ?? null;
+  const canCompare = activeDoc.layers.length > 0;
 
   return (
     <div className="studio-shell">
@@ -525,9 +529,12 @@ export function App() {
 
           <button
             type="button"
-            className={`btn btn-secondary btn-sm ${compareMode ? 'is-active' : ''}`}
-            title="Before / After Comparison (\)"
-            onClick={() => setCompareMode((v) => !v)}
+            className={`btn btn-secondary btn-sm ${compareMode && canCompare ? 'is-active' : ''}`}
+            title={canCompare ? 'Before / After Comparison (\\)' : 'Open an image or add a layer to compare'}
+            disabled={!canCompare}
+            onClick={() => {
+              if (canCompare) setCompareMode((v) => !v);
+            }}
           >
             <SplitSquareHorizontal size={14} />
             <span className="hide-sm">Compare</span>
@@ -682,7 +689,7 @@ export function App() {
             onFitRequest={fitToScreen}
             activeTool={activeTool}
             spacePressed={spacePressed}
-            compareMode={compareMode}
+            compareMode={compareMode && canCompare}
             compareSplit={compareSplit}
             onCompareSplitChange={setCompareSplit}
             onOpenFileDrop={(f) => handleOpenImageFile(f, activeDoc.layers.length > 0)}
