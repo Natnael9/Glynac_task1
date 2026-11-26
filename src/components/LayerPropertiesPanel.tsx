@@ -1,7 +1,7 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import type { Layer, ShapeKind, ShapeLayer, TextLayer } from '../types/editor';
 import { FONT_FAMILIES } from '../state/presets';
-import { AlignCenter, AlignLeft, AlignRight } from 'lucide-react';
+import { AlignCenter, AlignLeft, AlignRight, RotateCcw } from 'lucide-react';
 
 interface LayerPropertiesPanelProps {
   layer: Layer;
@@ -14,6 +14,20 @@ export const LayerPropertiesPanel: React.FC<LayerPropertiesPanelProps> = ({
   onLiveChange,
   onCommitChange,
 }) => {
+  const dialRef = useRef<HTMLDivElement | null>(null);
+  const dialLatestRef = useRef<number>(layer.rotation);
+  const dialStartRef = useRef<number>(layer.rotation);
+
+  const computeDialAngle = (clientX: number, clientY: number, snap15: boolean) => {
+    const rect = dialRef.current?.getBoundingClientRect();
+    if (!rect) return layer.rotation;
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    const raw = (Math.atan2(clientY - cy, clientX - cx) * 180) / Math.PI + 90;
+    const deg = ((Math.round(raw) % 360) + 360) % 360;
+    return snap15 ? Math.round(deg / 15) * 15 : deg;
+  };
+
   return (
     <div className="panel-section">
       <div className="section-header">
@@ -86,6 +100,87 @@ export const LayerPropertiesPanel: React.FC<LayerPropertiesPanelProps> = ({
             }
           />
         </label>
+      </div>
+
+      <div className="rotation-dial-row">
+        <div
+          ref={dialRef}
+          role="slider"
+          tabIndex={0}
+          aria-label="Hold and drag to rotate layer"
+          aria-valuemin={0}
+          aria-valuemax={360}
+          aria-valuenow={Math.round(((layer.rotation % 360) + 360) % 360)}
+          title="Hold and drag around the dial to rotate (Shift snaps 15°)"
+          className="rotation-dial"
+          onPointerDown={(e) => {
+            if (layer.locked) return;
+            e.preventDefault();
+            (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+            dialStartRef.current = layer.rotation;
+            const next = computeDialAngle(e.clientX, e.clientY, e.shiftKey);
+            dialLatestRef.current = next;
+            onLiveChange({ ...layer, rotation: next });
+          }}
+          onPointerMove={(e) => {
+            if (e.buttons !== 1 || layer.locked) return;
+            const next = computeDialAngle(e.clientX, e.clientY, e.shiftKey);
+            dialLatestRef.current = next;
+            onLiveChange({ ...layer, rotation: next });
+          }}
+          onPointerUp={() => {
+            if (layer.locked) return;
+            if (dialLatestRef.current !== dialStartRef.current) {
+              onCommitChange(
+                { ...layer, rotation: dialLatestRef.current },
+                `Rotate ${layer.name}`
+              );
+            }
+          }}
+          onKeyDown={(e) => {
+            if (layer.locked) return;
+            const step = e.shiftKey ? 15 : 5;
+            if (e.key === 'ArrowRight' || e.key === 'ArrowUp') {
+              e.preventDefault();
+              onCommitChange(
+                { ...layer, rotation: (layer.rotation + step + 360) % 360 },
+                `Rotate ${layer.name}`
+              );
+            } else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') {
+              e.preventDefault();
+              onCommitChange(
+                { ...layer, rotation: (layer.rotation - step + 360) % 360 },
+                `Rotate ${layer.name}`
+              );
+            }
+          }}
+        >
+          <div
+            className="rotation-dial-needle"
+            style={{ transform: `rotate(${layer.rotation}deg)` }}
+          />
+          <span className="rotation-dial-center" />
+        </div>
+        <div className="rotation-dial-info">
+          <span className="rotation-dial-label">Hold &amp; drag dial</span>
+          <div className="rotation-dial-sub">
+            <span className="tabular-nums">
+              {Math.round(((layer.rotation % 360) + 360) % 360)}°
+            </span>
+            {layer.rotation !== 0 && (
+              <button
+                type="button"
+                className="btn-ghost-sm"
+                onClick={() =>
+                  onCommitChange({ ...layer, rotation: 0 }, `Reset Rotation`)
+                }
+              >
+                <RotateCcw size={11} />
+                0°
+              </button>
+            )}
+          </div>
+        </div>
       </div>
 
       {layer.type === 'text' && (
