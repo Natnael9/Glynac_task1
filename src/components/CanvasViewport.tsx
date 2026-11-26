@@ -113,6 +113,9 @@ export const CanvasViewport: React.FC<CanvasViewportProps> = ({
   const isPanMode = activeTool === 'pan' || spacePressed;
 
   const handlePointerDown = (e: React.PointerEvent) => {
+    if ((e.target as HTMLElement).closest('.empty-canvas-card, button, a, input, select, textarea')) {
+      return;
+    }
     if (isPanMode || e.button === 1) {
       e.preventDefault();
       setIsPanning(true);

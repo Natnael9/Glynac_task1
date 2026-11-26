@@ -367,6 +367,7 @@
 
 .empty-canvas-card {
   pointer-events: auto;
+  cursor: default;
   background: var(--bg-panel);
   border: 1px solid var(--border-default);
   border-radius: 10px;
