@@ -81,15 +81,23 @@ export const CanvasViewport: React.FC<CanvasViewportProps> = ({
     }
   }, [doc, compareMode, imageTick]);
 
-  // Initial fit on mount or document dimension change
+  // Initial fit on mount, document dimension change, or viewport resize / orientation change
   useEffect(() => {
     const el = containerRef.current;
     if (!el) return;
-    const rect = el.getBoundingClientRect();
-    if (rect.width > 0 && rect.height > 0) {
-      onFitRequest(rect.width, rect.height);
-    }
-  }, [doc.id, doc.width, doc.height]);
+    const fitNow = () => {
+      const rect = el.getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0) {
+        onFitRequest(rect.width, rect.height);
+      }
+    };
+    fitNow();
+    const observer = new ResizeObserver(() => {
+      fitNow();
+    });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [doc.id, doc.width, doc.height, onFitRequest]);
 
   const handleWheel = (e: React.WheelEvent) => {
     e.preventDefault();
