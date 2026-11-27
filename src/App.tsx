@@ -162,7 +162,7 @@ export function App() {
       const w = vw ?? viewportDimsRef.current.w;
       const h = vh ?? viewportDimsRef.current.h;
       viewportDimsRef.current = { w, h };
-      const pad = w < 640 ? 24 : 64;
+      const pad = w < 640 || h < 500 ? 16 : 32;
       const nextZoom = Math.min(
         1.5,
         Math.max(0.1, Math.min((w - pad) / activeDoc.width, (h - pad) / activeDoc.height))
