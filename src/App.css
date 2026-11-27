@@ -1233,66 +1233,43 @@
 
 @media (max-width: 760px) {
   .topbar {
-    flex-wrap: wrap;
-    padding: 6px 8px;
     gap: 6px;
+    padding: 0 8px;
   }
 
-  .topbar-left {
-    order: 1;
-  }
-
+  .topbar-left,
+  .topbar-center,
   .topbar-right {
-    order: 2;
-    margin-left: auto;
-  }
-
-  .topbar-center {
-    order: 3;
-    width: 100%;
-    justify-content: space-between;
-    border-top: 1px solid var(--border-subtle);
-    padding-top: 4px;
+    gap: 3px;
   }
 
   .topbar-sep {
     display: none;
   }
+
+  .project-title-input {
+    max-width: 96px;
+  }
 }
 
 @media (max-width: 640px) {
-  .workspace-body {
-    flex-direction: column;
-  }
-
   .tool-rail {
-    order: 3;
-    width: 100%;
-    height: 46px;
-    flex-direction: row;
-    justify-content: space-around;
-    padding: 4px 8px;
-    border-right: none;
-    border-top: 1px solid var(--border-subtle);
-    overflow-x: auto;
+    width: 40px;
+    padding: 6px 4px;
+    gap: 3px;
   }
 
-  .tool-sep {
-    width: 1px;
-    height: 22px;
-    margin: 0 2px;
+  .tool-btn {
+    width: 30px;
+    height: 30px;
   }
 
-  .project-title-input {
-    max-width: 115px;
-  }
-
-  .zoom-group .btn-ghost-sm {
+  .zoom-group {
     display: none;
   }
 
   .empty-canvas-card {
-    max-width: calc(100vw - 32px);
+    max-width: calc(100vw - 64px);
     padding: 16px;
   }
 
