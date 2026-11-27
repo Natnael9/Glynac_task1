@@ -109,6 +109,13 @@
   position: relative;
 }
 
+.canvas-row {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+}
+
 /* Left Tool Rail */
 .tool-rail {
   width: 48px;
@@ -1230,33 +1237,37 @@
 
 /* Responsive Breakpoints */
 @media (max-width: 960px) {
-  .mobile-only {
-    display: grid;
-  }
-
   .hide-sm,
   .doc-dims {
     display: none;
   }
 
-  .inspector {
-    position: absolute;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    width: min(300px, 86vw);
-    z-index: 40;
-    transform: translateX(100%);
-    transition: transform 180ms ease;
-    box-shadow: var(--shadow-lg);
+  .workspace-body {
+    flex-direction: column;
   }
 
-  .inspector.is-open-mobile {
-    transform: translateX(0);
+  .canvas-row {
+    flex: 1;
+    min-height: 200px;
+  }
+
+  .canvas-viewport {
+    align-items: start;
+    padding-top: 12px;
+    touch-action: none;
+  }
+
+  .inspector {
+    width: 100%;
+    height: 42vh;
+    min-height: 210px;
+    max-height: 340px;
+    border-left: none;
+    border-top: 1px solid var(--border-subtle);
   }
 
   .inspector-tabs {
-    grid-template-columns: repeat(3, 1fr) auto;
+    grid-template-columns: repeat(3, 1fr);
   }
 }
 

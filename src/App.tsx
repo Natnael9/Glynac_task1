@@ -56,7 +56,6 @@ import {
   Maximize2,
   Moon,
   MousePointer2,
-  PanelRight,
   Redo2,
   Save,
   SlidersHorizontal,
@@ -65,7 +64,6 @@ import {
   Sun,
   Type,
   Undo2,
-  X,
   ZoomIn,
   ZoomOut,
 } from 'lucide-react';
@@ -116,7 +114,6 @@ export function App() {
   const [showShortcuts, setShowShortcuts] = useState(false);
   const [savedProjects, setSavedProjects] = useState<SavedProjectMeta[]>([]);
   const [saveStatus, setSaveStatus] = useState<'idle' | 'saving' | 'saved'>('idle');
-  const [inspectorOpenMobile, setInspectorOpenMobile] = useState(false);
 
   const openBaseInputRef = useRef<HTMLInputElement | null>(null);
   const addLayerInputRef = useRef<HTMLInputElement | null>(null);
@@ -619,15 +616,6 @@ export function App() {
 
           <button
             type="button"
-            className="icon-btn mobile-only"
-            title="Toggle Inspector"
-            onClick={() => setInspectorOpenMobile((v) => !v)}
-          >
-            <PanelRight size={16} />
-          </button>
-
-          <button
-            type="button"
             className="btn btn-primary btn-sm"
             title="Export Image"
             onClick={() => setShowExport(true)}
@@ -640,6 +628,7 @@ export function App() {
 
       {/* Main Studio Workspace */}
       <div className="workspace-body">
+        <div className="canvas-row">
         {/* Left Tool Rail */}
         <aside className="tool-rail" aria-label="Editor tools">
           <button
@@ -747,17 +736,11 @@ export function App() {
             )}
           </CanvasViewport>
         </main>
+        </div>
 
-        {/* Right Inspector Panel */}
-        {inspectorOpenMobile && (
-          <div
-            className="inspector-backdrop mobile-only"
-            aria-hidden="true"
-            onClick={() => setInspectorOpenMobile(false)}
-          />
-        )}
+        {/* Right / Bottom Inspector Panel */}
         <aside
-          className={`inspector ${inspectorOpenMobile ? 'is-open-mobile' : ''}`}
+          className="inspector"
           aria-label="Inspector"
         >
           <div className="inspector-tabs" role="tablist">
@@ -790,14 +773,6 @@ export function App() {
             >
               <HistoryIcon size={13} />
               <span>History</span>
-            </button>
-            <button
-              type="button"
-              className="icon-btn-sm mobile-only inspector-close-btn"
-              aria-label="Close Inspector"
-              onClick={() => setInspectorOpenMobile(false)}
-            >
-              <X size={15} />
             </button>
           </div>
 
