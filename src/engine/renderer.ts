@@ -141,13 +141,28 @@ function drawLayer(ctx: CanvasRenderingContext2D, layer: Layer) {
   if (layer.type === 'image') {
     const img = getCachedImage(layer.src);
     if (img) {
-      ctx.drawImage(
-        img,
-        -layer.width / 2,
-        -layer.height / 2,
-        layer.width,
-        layer.height
-      );
+      if (layer.sourceRect) {
+        const sr = layer.sourceRect;
+        ctx.drawImage(
+          img,
+          sr.x,
+          sr.y,
+          sr.width,
+          sr.height,
+          -layer.width / 2,
+          -layer.height / 2,
+          layer.width,
+          layer.height
+        );
+      } else {
+        ctx.drawImage(
+          img,
+          -layer.width / 2,
+          -layer.height / 2,
+          layer.width,
+          layer.height
+        );
+      }
     }
   } else if (layer.type === 'shape') {
     drawShapeLayer(ctx, layer);
