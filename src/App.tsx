@@ -65,6 +65,7 @@ import {
   Sun,
   Type,
   Undo2,
+  X,
   ZoomIn,
   ZoomOut,
 } from 'lucide-react';
@@ -747,6 +748,13 @@ export function App() {
         </main>
 
         {/* Right Inspector Panel */}
+        {inspectorOpenMobile && (
+          <div
+            className="inspector-backdrop mobile-only"
+            aria-hidden="true"
+            onClick={() => setInspectorOpenMobile(false)}
+          />
+        )}
         <aside
           className={`inspector ${inspectorOpenMobile ? 'is-open-mobile' : ''}`}
           aria-label="Inspector"
@@ -781,6 +789,14 @@ export function App() {
             >
               <HistoryIcon size={13} />
               <span>History</span>
+            </button>
+            <button
+              type="button"
+              className="icon-btn-sm mobile-only inspector-close-btn"
+              aria-label="Close Inspector"
+              onClick={() => setInspectorOpenMobile(false)}
+            >
+              <X size={15} />
             </button>
           </div>
 
