@@ -294,6 +294,35 @@
   background: #ffffff;
   border: 1.5px solid var(--accent);
   transform: translate(-50%, -50%);
+  touch-action: none;
+}
+
+.transform-move-grip {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border-radius: 50%;
+  background: rgba(15, 23, 42, 0.78);
+  color: #ffffff;
+  border: 1.5px solid var(--accent);
+  display: grid;
+  place-items: center;
+  cursor: move;
+  touch-action: none;
+  box-shadow: var(--shadow-md);
+  z-index: 12;
+  transition: transform 120ms ease, background 120ms ease;
+}
+
+.transform-move-grip:hover,
+.transform-move-grip:active {
+  background: var(--accent);
+  color: var(--accent-contrast);
+  transform: translate(-50%, -50%) scale(1.08);
 }
 
 .handle-rotate {

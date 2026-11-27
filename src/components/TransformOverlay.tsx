@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import type { Layer, TextLayer, ToolId } from '../types/editor';
-import { RotateCw } from 'lucide-react';
+import { Move, RotateCw } from 'lucide-react';
 
 type HandleKind = 'move' | 'rotate' | 'nw' | 'n' | 'ne' | 'e' | 'se' | 's' | 'sw' | 'w';
 
@@ -271,6 +271,17 @@ export const TransformOverlay: React.FC<TransformOverlayProps> = ({
                   onPointerDown={(e) => startDrag(e, h, selectedLayer)}
                 />
               ))}
+              {editingTextId !== selectedLayer.id && (
+                <button
+                  type="button"
+                  className="transform-move-grip"
+                  title="Pick and move layer"
+                  aria-label="Pick and move layer"
+                  onPointerDown={(e) => startDrag(e, 'move', selectedLayer)}
+                >
+                  <Move size={14} />
+                </button>
+              )}
             </>
           )}
 
