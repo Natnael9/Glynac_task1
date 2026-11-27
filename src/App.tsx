@@ -432,6 +432,66 @@ export function App() {
     activeDoc.layers.find((l) => l.id === selectedLayerId) ?? null;
   const canCompare = activeDoc.layers.length > 0;
 
+  const zoomControls = (
+    <>
+      <button
+        type="button"
+        className="icon-btn-sm"
+        title="Zoom out (-)"
+        onClick={() => setZoom((z) => Math.max(0.1, Number((z * 0.85).toFixed(3))))}
+      >
+        <ZoomOut size={14} />
+      </button>
+      <input
+        type="text"
+        inputMode="numeric"
+        aria-label="Zoom percentage"
+        className="zoom-readout-input tabular-nums"
+        value={zoomInput !== null ? zoomInput : `${Math.round(zoom * 100)}%`}
+        onFocus={(e) => {
+          setZoomInput(String(Math.round(zoom * 100)));
+          requestAnimationFrame(() => e.target.select());
+        }}
+        onChange={(e) => setZoomInput(e.target.value)}
+        onBlur={() => {
+          if (zoomInput !== null) {
+            const parsed = parseFloat(zoomInput.replace('%', '').trim());
+            if (!Number.isNaN(parsed)) {
+              const clamped = Math.min(800, Math.max(10, parsed));
+              setZoom(Number((clamped / 100).toFixed(3)));
+            }
+            setZoomInput(null);
+          }
+        }}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter') {
+            e.currentTarget.blur();
+          } else if (e.key === 'Escape') {
+            setZoomInput(null);
+            e.currentTarget.blur();
+          }
+        }}
+      />
+      <button
+        type="button"
+        className="icon-btn-sm"
+        title="Zoom in (+)"
+        onClick={() => setZoom((z) => Math.min(8, Number((z * 1.15).toFixed(3))))}
+      >
+        <ZoomIn size={14} />
+      </button>
+      <button
+        type="button"
+        className="btn-ghost-sm"
+        title="Fit to screen (0)"
+        onClick={() => fitToScreen()}
+      >
+        <Maximize2 size={12} />
+        Fit
+      </button>
+    </>
+  );
+
   return (
     <div className="studio-shell">
       {/* Hidden file inputs */}
@@ -538,63 +598,7 @@ export function App() {
         </div>
 
         <div className="topbar-right">
-          <div className="zoom-group">
-            <button
-              type="button"
-              className="icon-btn-sm"
-              title="Zoom out (-)"
-              onClick={() => setZoom((z) => Math.max(0.1, Number((z * 0.85).toFixed(3))))}
-            >
-              <ZoomOut size={14} />
-            </button>
-            <input
-              type="text"
-              inputMode="numeric"
-              aria-label="Zoom percentage"
-              className="zoom-readout-input tabular-nums"
-              value={zoomInput !== null ? zoomInput : `${Math.round(zoom * 100)}%`}
-              onFocus={(e) => {
-                setZoomInput(String(Math.round(zoom * 100)));
-                requestAnimationFrame(() => e.target.select());
-              }}
-              onChange={(e) => setZoomInput(e.target.value)}
-              onBlur={() => {
-                if (zoomInput !== null) {
-                  const parsed = parseFloat(zoomInput.replace('%', '').trim());
-                  if (!Number.isNaN(parsed)) {
-                    const clamped = Math.min(800, Math.max(10, parsed));
-                    setZoom(Number((clamped / 100).toFixed(3)));
-                  }
-                  setZoomInput(null);
-                }
-              }}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter') {
-                  e.currentTarget.blur();
-                } else if (e.key === 'Escape') {
-                  setZoomInput(null);
-                  e.currentTarget.blur();
-                }
-              }}
-            />
-            <button
-              type="button"
-              className="icon-btn-sm"
-              title="Zoom in (+)"
-              onClick={() => setZoom((z) => Math.min(8, Number((z * 1.15).toFixed(3))))}
-            >
-              <ZoomIn size={14} />
-            </button>
-            <button
-              type="button"
-              className="btn-ghost-sm"
-              title="Fit to screen (0)"
-              onClick={() => fitToScreen()}
-            >
-              <Maximize2 size={12} />
-              Fit
-            </button>
-          </div>
+          <div className="zoom-group">{zoomControls}</div>
 
           <button
             type="button"
@@ -735,6 +739,7 @@ export function App() {
               />
             )}
           </CanvasViewport>
+          <div className="mobile-zoom-bar">{zoomControls}</div>
         </main>
         </div>
 
