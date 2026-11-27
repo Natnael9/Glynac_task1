@@ -45,6 +45,8 @@ import { ExportDialog } from './components/ExportDialog';
 import { ProjectsDialog } from './components/ProjectsDialog';
 import { ShortcutsDialog } from './components/ShortcutsDialog';
 import {
+  ChevronDown,
+  ChevronUp,
   Crop,
   Download,
   FolderOpen,
@@ -91,6 +93,7 @@ export function App() {
   const [theme, setTheme] = useState<ThemeMode>('dark');
   const [activeTool, setActiveTool] = useState<ToolId>('select');
   const [inspectorTab, setInspectorTab] = useState<InspectorTab>('properties');
+  const [mobileSheetOpen, setMobileSheetOpen] = useState(false);
   const [selectedLayerId, setSelectedLayerId] = useState<string | null>(null);
   const [zoom, setZoom] = useState<number>(0.75);
   const [zoomInput, setZoomInput] = useState<string | null>(null);
@@ -745,7 +748,7 @@ export function App() {
 
         {/* Right / Bottom Inspector Panel */}
         <aside
-          className="inspector"
+          className={`inspector ${mobileSheetOpen ? 'is-sheet-open' : ''}`}
           aria-label="Inspector"
         >
           <div className="inspector-tabs" role="tablist">
@@ -754,7 +757,14 @@ export function App() {
               role="tab"
               aria-selected={inspectorTab === 'properties'}
               className={`inspector-tab ${inspectorTab === 'properties' ? 'is-active' : ''}`}
-              onClick={() => setInspectorTab('properties')}
+              onClick={() => {
+                if (mobileSheetOpen && inspectorTab === 'properties') {
+                  setMobileSheetOpen(false);
+                } else {
+                  setInspectorTab('properties');
+                  setMobileSheetOpen(true);
+                }
+              }}
             >
               <SlidersHorizontal size={13} />
               <span>Adjust</span>
@@ -764,7 +774,14 @@ export function App() {
               role="tab"
               aria-selected={inspectorTab === 'layers'}
               className={`inspector-tab ${inspectorTab === 'layers' ? 'is-active' : ''}`}
-              onClick={() => setInspectorTab('layers')}
+              onClick={() => {
+                if (mobileSheetOpen && inspectorTab === 'layers') {
+                  setMobileSheetOpen(false);
+                } else {
+                  setInspectorTab('layers');
+                  setMobileSheetOpen(true);
+                }
+              }}
             >
               <LayersIcon size={13} />
               <span>Layers ({activeDoc.layers.length})</span>
@@ -774,10 +791,26 @@ export function App() {
               role="tab"
               aria-selected={inspectorTab === 'history'}
               className={`inspector-tab ${inspectorTab === 'history' ? 'is-active' : ''}`}
-              onClick={() => setInspectorTab('history')}
+              onClick={() => {
+                if (mobileSheetOpen && inspectorTab === 'history') {
+                  setMobileSheetOpen(false);
+                } else {
+                  setInspectorTab('history');
+                  setMobileSheetOpen(true);
+                }
+              }}
             >
               <HistoryIcon size={13} />
               <span>History</span>
+            </button>
+            <button
+              type="button"
+              className="icon-btn-sm mobile-sheet-toggle"
+              aria-label={mobileSheetOpen ? 'Collapse panel' : 'Expand panel'}
+              title={mobileSheetOpen ? 'Collapse' : 'Expand'}
+              onClick={() => setMobileSheetOpen((v) => !v)}
+            >
+              {mobileSheetOpen ? <ChevronDown size={15} /> : <ChevronUp size={15} />}
             </button>
           </div>
 
