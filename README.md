@@ -2,11 +2,11 @@
 
 An in-browser photo editor and multi-layer design studio built with **React**, **TypeScript**, **Vite**, and **HTML5 Canvas** — featuring non-destructive edits, unlimited undo/redo history, local IndexedDB persistence, and client-side export.
 
-## Demo Video
+## Demo
 
-<video src="./src/assets/glynac_task1.mp4" controls width="100%"></video>
+[![ChromaLayer Demo](./src/assets/demo.gif)](./src/assets/glynac_task1.mp4)
 
-If your Markdown viewer does not render inline video, open [glynac_task1.mp4](./src/assets/glynac_task1.mp4).
+[Watch Full Demo Video (MP4, 6.3 MB)](./src/assets/glynac_task1.mp4)
 
 ## Features
 
