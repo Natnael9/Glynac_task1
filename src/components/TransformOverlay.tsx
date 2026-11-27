@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import type { Layer, TextLayer, ToolId } from '../types/editor';
 import { RotateCw } from 'lucide-react';
 
@@ -41,8 +41,16 @@ export const TransformOverlay: React.FC<TransformOverlayProps> = ({
   onCommitLayerChange,
 }) => {
   const overlayRef = useRef<HTMLDivElement | null>(null);
+  const textAreaRef = useRef<HTMLTextAreaElement | null>(null);
   const [editingTextId, setEditingTextId] = useState<string | null>(null);
   const [rotatingAngle, setRotatingAngle] = useState<number | null>(null);
+
+  useEffect(() => {
+    if (editingTextId && textAreaRef.current) {
+      textAreaRef.current.focus();
+      textAreaRef.current.select();
+    }
+  }, [editingTextId]);
   const dragRef = useRef<{
     kind: HandleKind;
     startX: number;
@@ -227,6 +235,9 @@ export const TransformOverlay: React.FC<TransformOverlayProps> = ({
           onDoubleClick={(e) => {
             e.stopPropagation();
             if (selectedLayer.type === 'text' && !selectedLayer.locked) {
+              if (selectedLayer.text === 'Double-click to edit') {
+                onLiveLayerChange({ ...selectedLayer, text: '' });
+              }
               setEditingTextId(selectedLayer.id);
             }
           }}
@@ -265,8 +276,10 @@ export const TransformOverlay: React.FC<TransformOverlayProps> = ({
 
           {editingTextId === selectedLayer.id && selectedLayer.type === 'text' && (
             <textarea
+              ref={textAreaRef}
               autoFocus
               className="inline-text-editor"
+              placeholder="Type your text..."
               value={(selectedLayer as TextLayer).text}
               style={{
                 fontFamily: (selectedLayer as TextLayer).fontFamily,
@@ -276,6 +289,7 @@ export const TransformOverlay: React.FC<TransformOverlayProps> = ({
                 textAlign: (selectedLayer as TextLayer).align,
                 lineHeight: (selectedLayer as TextLayer).lineHeight,
               }}
+              onPointerDown={(e) => e.stopPropagation()}
               onChange={(e) => {
                 onLiveLayerChange({
                   ...selectedLayer,
@@ -284,14 +298,19 @@ export const TransformOverlay: React.FC<TransformOverlayProps> = ({
               }}
               onBlur={(e) => {
                 setEditingTextId(null);
+                const finalText = e.target.value.trim() === '' ? 'Double-click to edit' : e.target.value;
                 onCommitLayerChange(
-                  { ...selectedLayer, text: e.target.value },
+                  {
+                    ...selectedLayer,
+                    text: finalText,
+                    name: finalText.slice(0, 22) || 'Text Layer',
+                  },
                   'Edit Text'
                 );
               }}
               onKeyDown={(e) => {
                 if (e.key === 'Escape') {
-                  setEditingTextId(null);
+                  e.currentTarget.blur();
                 }
               }}
             />
