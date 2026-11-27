@@ -19,6 +19,7 @@ interface CanvasViewportProps {
   onOpenFileDrop: (file: File) => void;
   onLoadSample: () => void;
   onTriggerOpenFile: () => void;
+  showEmptyPrompt: boolean;
   cropRect: CropRect | null;
   children?: React.ReactNode; // Overlay slot for transform handles & crop box
 }
@@ -38,6 +39,7 @@ export const CanvasViewport: React.FC<CanvasViewportProps> = ({
   onOpenFileDrop,
   onLoadSample,
   onTriggerOpenFile,
+  showEmptyPrompt,
   children,
 }) => {
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -230,7 +232,7 @@ export const CanvasViewport: React.FC<CanvasViewportProps> = ({
         <div className="canvas-overlay-layer">{children}</div>
       </div>
 
-      {isBlankWorkspace && (
+      {isBlankWorkspace && showEmptyPrompt && (
         <div className="empty-canvas-hint">
           <div className="empty-canvas-card">
             <p className="empty-canvas-title">Drop an image to start editing</p>

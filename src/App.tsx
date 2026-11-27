@@ -115,6 +115,7 @@ export function App() {
   const [showExport, setShowExport] = useState(false);
   const [showProjects, setShowProjects] = useState(false);
   const [showShortcuts, setShowShortcuts] = useState(false);
+  const [showEmptyPrompt, setShowEmptyPrompt] = useState(true);
   const [savedProjects, setSavedProjects] = useState<SavedProjectMeta[]>([]);
   const [saveStatus, setSaveStatus] = useState<'idle' | 'saving' | 'saved'>('idle');
 
@@ -129,6 +130,19 @@ export function App() {
   useEffect(() => {
     setLiveDoc(null);
   }, [doc]);
+
+  useEffect(() => {
+    if (!showEmptyPrompt || activeDoc.layers.length > 0) return;
+    const handleOutsidePointerDown = (e: PointerEvent) => {
+      if (!(e.target as HTMLElement)?.closest('.empty-canvas-card')) {
+        setShowEmptyPrompt(false);
+      }
+    };
+    window.addEventListener('pointerdown', handleOutsidePointerDown, true);
+    return () => {
+      window.removeEventListener('pointerdown', handleOutsidePointerDown, true);
+    };
+  }, [showEmptyPrompt, activeDoc.layers.length]);
 
   const refreshProjects = useCallback(async () => {
     try {
@@ -718,6 +732,7 @@ export function App() {
             onOpenFileDrop={(f) => handleOpenImageFile(f, activeDoc.layers.length > 0)}
             onLoadSample={handleLoadSample}
             onTriggerOpenFile={() => openBaseInputRef.current?.click()}
+            showEmptyPrompt={showEmptyPrompt}
             cropRect={activeTool === 'crop' ? cropRect : null}
           >
             {activeTool === 'crop' ? (
@@ -982,6 +997,7 @@ export function App() {
         onNewProject={(w, h, name) => {
           reset(createEmptyDocument(w, h, name), 'New Canvas');
           setSelectedLayerId(null);
+          setShowEmptyPrompt(true);
         }}
       />
       <ShortcutsDialog
