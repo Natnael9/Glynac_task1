@@ -58,6 +58,8 @@ import {
   Maximize2,
   Moon,
   MousePointer2,
+  PanelRightClose,
+  PanelRightOpen,
   Redo2,
   Save,
   SlidersHorizontal,
@@ -94,6 +96,7 @@ export function App() {
   const [activeTool, setActiveTool] = useState<ToolId>('select');
   const [inspectorTab, setInspectorTab] = useState<InspectorTab>('properties');
   const [mobileSheetOpen, setMobileSheetOpen] = useState(false);
+  const [desktopSidebarOpen, setDesktopSidebarOpen] = useState(true);
   const [selectedLayerId, setSelectedLayerId] = useState<string | null>(null);
   const [zoom, setZoom] = useState<number>(0.75);
   const [zoomInput, setZoomInput] = useState<string | null>(null);
@@ -637,6 +640,16 @@ export function App() {
 
           <button
             type="button"
+            className="icon-btn sidebar-toggle-desktop"
+            title={desktopSidebarOpen ? 'Hide right sidebar' : 'Show right sidebar'}
+            aria-label={desktopSidebarOpen ? 'Hide right sidebar' : 'Show right sidebar'}
+            onClick={() => setDesktopSidebarOpen((v) => !v)}
+          >
+            {desktopSidebarOpen ? <PanelRightClose size={16} /> : <PanelRightOpen size={16} />}
+          </button>
+
+          <button
+            type="button"
             className="btn btn-primary btn-sm"
             title="Export Image"
             onClick={() => setShowExport(true)}
@@ -763,7 +776,7 @@ export function App() {
 
         {/* Right / Bottom Inspector Panel */}
         <aside
-          className={`inspector ${mobileSheetOpen ? 'is-sheet-open' : ''}`}
+          className={`inspector ${mobileSheetOpen ? 'is-sheet-open' : ''} ${!desktopSidebarOpen ? 'is-collapsed-desktop' : ''}`}
           aria-label="Inspector"
         >
           <div className="inspector-tabs" role="tablist">
