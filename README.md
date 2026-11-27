@@ -1,32 +1,54 @@
-# React + TypeScript + Vite
+# ChromaLayer — Browser-Based Photo & Design Editor
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+An in-browser photo editor and multi-layer design studio built with **React**, **TypeScript**, **Vite**, and **HTML5 Canvas** — featuring non-destructive edits, unlimited undo/redo history, local IndexedDB persistence, and client-side export.
 
-Currently, two official plugins are available:
+## Demo Video
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+<video src="./src/assets/glynac_task1.mp4" controls width="100%"></video>
 
-## React Compiler
+If your Markdown viewer does not render inline video, open [glynac_task1.mp4](./src/assets/glynac_task1.mp4).
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Features
 
-## Expanding the Oxlint configuration
+- **Canvas Workspace**: Open local images (file picker or drag-and-drop) or load the built-in sample photo, cursor-centered wheel zoom, editable zoom percentage, Hand/`Space` pan, and Fit-to-screen.
+- **Crop, Rotate, Flip & Resize**: Interactive crop overlay with `Free`, `1:1`, `4:3`, `16:9`, `3:2`, and `9:16` aspect-ratio presets, 90° CW/CCW rotation, horizontal/vertical flip, and canvas resize with aspect-ratio lock.
+- **Non-Destructive Adjustments**: Live Brightness, Contrast, Saturation, and Blur sliders plus 8 curated presets (`Original`, `Vivid`, `Monochrome`, `Warm Film`, `Cool Crisp`, `High Contrast`, `Faded Matte`, `Soft Glow`).
+- **Before / After Comparison**: Interactive split-screen slider (`\`) comparing the original unadjusted base image against the edited composition.
+- **Multi-Layer Composition**: Add Text (with double-click inline editing), Shapes (`Rectangle`, `Ellipse`, `Triangle`, `Line`), and overlay Image layers with 8-point resize handles, a hold-and-drag rotation dial & canvas handle, and a 4-way move grip.
+- **Layer Panel**: Drag-and-drop and button reordering, visibility toggle, layer lock, opacity slider, 8 blend modes, duplicate, and delete.
+- **Unlimited Undo / Redo**: Labeled history stack with click-to-jump time travel in the History panel.
+- **Export & Local Persistence**: Export to `PNG`, `JPG`, or `WebP` with quality and custom dimension scaling; save, thumbnail, reopen, and delete projects in **IndexedDB**.
+- **Responsive Studio UI & Themes**: Dark and Light modes, retractable desktop/landscape right sidebar, and a collapsible bottom inspector navbar on mobile portrait.
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+## Getting Started
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Build for production:
+
+```bash
+npm run build
+```
+
+## Keyboard Shortcuts
+
+| Shortcut | Action |
+| --- | --- |
+| `V` | Select / Transform tool |
+| `H` / `Space + Drag` | Pan canvas |
+| `C` | Crop & Resize tool |
+| `T` | Add Text layer |
+| `R` | Add Shape layer |
+| `A` | Adjustments panel |
+| `\` | Toggle Before / After compare |
+| `0` / `1` | Fit to screen / 100% zoom |
+| `+` / `-` | Zoom in / out |
+| `Ctrl/Cmd + Z` | Undo |
+| `Ctrl/Cmd + Shift + Z` | Redo |
+| `Ctrl/Cmd + S` | Save project to IndexedDB |
+| `Ctrl/Cmd + E` | Export image |
+| `Delete` / `Backspace` | Delete selected unlocked layer |
+| `?` | Open shortcuts sheet |
