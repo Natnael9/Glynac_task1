@@ -1224,6 +1224,10 @@
   display: none;
 }
 
+.mobile-zoom-bar {
+  display: none;
+}
+
 .inspector-backdrop {
   position: fixed;
   inset: 0;
@@ -1336,6 +1340,21 @@
 
   .zoom-group {
     display: none;
+  }
+
+  .mobile-zoom-bar {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    z-index: 25;
+    padding: 3px 6px;
+    border-radius: 8px;
+    background: var(--bg-panel);
+    border: 1px solid var(--border-default);
+    box-shadow: var(--shadow-md);
   }
 
   .empty-canvas-card {
