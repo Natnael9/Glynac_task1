@@ -46,6 +46,7 @@ export interface ImageLayer extends LayerBase {
   src: string;
   naturalWidth: number;
   naturalHeight: number;
+  sourceRect?: CropRect;
   isBase?: boolean;
 }
 

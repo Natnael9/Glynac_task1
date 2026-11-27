@@ -4,20 +4,67 @@ export function applyCropToDocument(
   doc: EditorDocument,
   crop: CropRect
 ): EditorDocument {
-  const x = Math.round(crop.x);
-  const y = Math.round(crop.y);
+  const cx = Math.round(crop.x);
+  const cy = Math.round(crop.y);
   const width = Math.max(16, Math.round(crop.width));
   const height = Math.max(16, Math.round(crop.height));
+
+  const nextLayers: Layer[] = [];
+  for (const layer of doc.layers) {
+    if (layer.type === 'image' && layer.rotation === 0 && layer.width > 0 && layer.height > 0) {
+      const ix1 = Math.max(layer.x, cx);
+      const iy1 = Math.max(layer.y, cy);
+      const ix2 = Math.min(layer.x + layer.width, cx + width);
+      const iy2 = Math.min(layer.y + layer.height, cy + height);
+
+      if (ix2 <= ix1 || iy2 <= iy1) {
+        continue;
+      }
+
+      const sr = layer.sourceRect ?? {
+        x: 0,
+        y: 0,
+        width: layer.naturalWidth,
+        height: layer.naturalHeight,
+      };
+
+      const u1 = (ix1 - layer.x) / layer.width;
+      const u2 = (ix2 - layer.x) / layer.width;
+      const v1 = (iy1 - layer.y) / layer.height;
+      const v2 = (iy2 - layer.y) / layer.height;
+
+      const su1 = layer.flipX ? 1 - u2 : u1;
+      const su2 = layer.flipX ? 1 - u1 : u2;
+      const sv1 = layer.flipY ? 1 - v2 : v1;
+      const sv2 = layer.flipY ? 1 - v1 : v2;
+
+      nextLayers.push({
+        ...layer,
+        x: Math.round(ix1 - cx),
+        y: Math.round(iy1 - cy),
+        width: Math.max(1, Math.round(ix2 - ix1)),
+        height: Math.max(1, Math.round(iy2 - iy1)),
+        sourceRect: {
+          x: sr.x + su1 * sr.width,
+          y: sr.y + sv1 * sr.height,
+          width: Math.max(1, (su2 - su1) * sr.width),
+          height: Math.max(1, (sv2 - sv1) * sr.height),
+        },
+      });
+    } else {
+      nextLayers.push({
+        ...layer,
+        x: Math.round(layer.x - cx),
+        y: Math.round(layer.y - cy),
+      });
+    }
+  }
 
   return {
     ...doc,
     width,
     height,
-    layers: doc.layers.map((layer) => ({
-      ...layer,
-      x: Math.round(layer.x - x),
-      y: Math.round(layer.y - y),
-    })),
+    layers: nextLayers,
   };
 }
 
