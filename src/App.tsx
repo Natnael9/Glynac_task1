@@ -148,7 +148,7 @@ export function App() {
       const w = vw ?? viewportDimsRef.current.w;
       const h = vh ?? viewportDimsRef.current.h;
       viewportDimsRef.current = { w, h };
-      const pad = 64;
+      const pad = w < 640 ? 24 : 64;
       const nextZoom = Math.min(
         1.5,
         Math.max(0.1, Math.min((w - pad) / activeDoc.width, (h - pad) / activeDoc.height))
@@ -610,7 +610,7 @@ export function App() {
 
           <button
             type="button"
-            className="icon-btn"
+            className="icon-btn hide-xs"
             title="Keyboard shortcuts (?)"
             onClick={() => setShowShortcuts(true)}
           >
@@ -629,10 +629,11 @@ export function App() {
           <button
             type="button"
             className="btn btn-primary btn-sm"
+            title="Export Image"
             onClick={() => setShowExport(true)}
           >
             <Download size={14} />
-            <span>Export</span>
+            <span className="hide-xs">Export</span>
           </button>
         </div>
       </header>
