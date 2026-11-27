@@ -4,9 +4,9 @@ An in-browser photo editor and multi-layer design studio built with **React**, *
 
 ## Demo
 
-[![ChromaLayer Demo](./src/assets/demo.gif)](./src/assets/glynac_task1.mp4)
+[![ChromaLayer Demo](./src/assets/demo.gif)](https://github.com/Natnael9/Glynac_task1/blob/main/src/assets/glynac_task1.mp4?raw=true)
 
-[Watch Full Demo Video (MP4, 6.3 MB)](./src/assets/glynac_task1.mp4)
+[Watch Full Demo Video (MP4, 6.3 MB)](https://github.com/Natnael9/Glynac_task1/blob/main/src/assets/glynac_task1.mp4?raw=true)
 
 ## Features
 
