@@ -1,7 +1,7 @@
 import React, { useRef } from 'react';
 import type { Layer, ShapeKind, ShapeLayer, TextLayer } from '../types/editor';
 import { FONT_FAMILIES } from '../state/presets';
-import { AlignCenter, AlignLeft, AlignRight, RotateCcw } from 'lucide-react';
+import { AlignCenter, AlignLeft, AlignRight, Lock, RotateCcw } from 'lucide-react';
 
 interface LayerPropertiesPanelProps {
   layer: Layer;
@@ -32,7 +32,14 @@ export const LayerPropertiesPanel: React.FC<LayerPropertiesPanelProps> = ({
     <div className="panel-section">
       <div className="section-header">
         <span className="section-title">Transform</span>
+        {layer.locked && (
+          <span className="locked-badge">
+            <Lock size={11} />
+            Locked
+          </span>
+        )}
       </div>
+      <fieldset disabled={layer.locked} className="locked-fieldset">
       <div className="transform-grid">
         <label className="num-field">
           <span>X</span>
@@ -368,6 +375,7 @@ export const LayerPropertiesPanel: React.FC<LayerPropertiesPanelProps> = ({
           </div>
         </>
       )}
+      </fieldset>
     </div>
   );
 };

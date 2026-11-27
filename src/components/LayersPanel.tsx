@@ -67,6 +67,7 @@ export const LayersPanel: React.FC<LayersPanelProps> = ({
             <select
               id="layer-blend"
               className="studio-select"
+              disabled={selectedLayer.locked}
               value={selectedLayer.blendMode}
               onChange={(e) =>
                 onBlendModeChange(selectedLayer.id, e.target.value as BlendMode)
@@ -89,6 +90,7 @@ export const LayersPanel: React.FC<LayersPanelProps> = ({
                 type="range"
                 min={0}
                 max={100}
+                disabled={selectedLayer.locked}
                 value={Math.round(selectedLayer.opacity * 100)}
                 onChange={(e) =>
                   onOpacityLive(selectedLayer.id, Number(e.target.value) / 100)
@@ -117,11 +119,13 @@ export const LayersPanel: React.FC<LayersPanelProps> = ({
             return (
               <li
                 key={layer.id}
-                draggable
-                onDragStart={() => setDragIndex(idx)}
+                draggable={!layer.locked}
+                onDragStart={() => {
+                  if (!layer.locked) setDragIndex(idx);
+                }}
                 onDragOver={(e) => e.preventDefault()}
                 onDrop={() => {
-                  if (dragIndex !== null && dragIndex !== idx) {
+                  if (dragIndex !== null && dragIndex !== idx && !layer.locked) {
                     onReorder(dragIndex, idx);
                   }
                   setDragIndex(null);
@@ -147,7 +151,7 @@ export const LayersPanel: React.FC<LayersPanelProps> = ({
                     className="icon-btn-sm"
                     title="Move up"
                     aria-label={`Move ${layer.name} up`}
-                    disabled={idx === layers.length - 1}
+                    disabled={layer.locked || idx === layers.length - 1}
                     onClick={() => onReorder(idx, idx + 1)}
                   >
                     <ArrowUp size={13} />
@@ -157,7 +161,7 @@ export const LayersPanel: React.FC<LayersPanelProps> = ({
                     className="icon-btn-sm"
                     title="Move down"
                     aria-label={`Move ${layer.name} down`}
-                    disabled={idx === 0}
+                    disabled={layer.locked || idx === 0}
                     onClick={() => onReorder(idx, idx - 1)}
                   >
                     <ArrowDown size={13} />
@@ -200,6 +204,7 @@ export const LayersPanel: React.FC<LayersPanelProps> = ({
           <button
             type="button"
             className="btn btn-danger btn-sm"
+            disabled={selectedLayer.locked}
             onClick={() => onDelete(selectedLayer.id)}
           >
             <Trash2 size={13} />

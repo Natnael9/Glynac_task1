@@ -289,7 +289,7 @@ export function App() {
   const handleDeleteLayer = useCallback(
     (id: string) => {
       const target = activeDoc.layers.find((l) => l.id === id);
-      if (!target) return;
+      if (!target || target.locked) return;
       commitDoc(
         { ...activeDoc, layers: activeDoc.layers.filter((l) => l.id !== id) },
         `Delete ${target.name}`
